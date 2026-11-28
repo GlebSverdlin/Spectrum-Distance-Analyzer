@@ -126,11 +126,11 @@ def plot_eval(path, spectra):
 
     delta = '\\Delta_{err}'
     
-    ax.scatter(teff_tp, logg_tp, color='r', marker = 'x', label = 'True positive samples')
-    ax.scatter(teff_fp, logg_fp, color='g', marker = 'o', label = 'False positive samples')
-    ax.scatter(teff_tn, logg_tn, color='b', marker = 'x', label = 'True negative samples')
-    ax.scatter(teff_fn, logg_fn, color='k', marker = 'o', label = 'False negative samples')
-    ax.set_title('$T_{eff}$ to $log_{g}$ relation between 4 sample groups')
+    ax.scatter(teff_tp, logg_tp, color='r', marker = 'x', label = 'Echt-positive Exemplare')
+    ax.scatter(teff_fp, logg_fp, color='g', marker = 'o', label = 'Falsh-positive Exemplare')
+    ax.scatter(teff_tn, logg_tn, color='b', marker = 'x', label = 'Echt-negative Exemplare')
+    ax.scatter(teff_fn, logg_fn, color='k', marker = 'o', label = 'Falsh-negative Exemplare')
+    ax.set_title('$T_{eff}$ - $log_{g}$ Relation zwischen 4 Sterngruppen')
 
     # ax[1].scatter(teff_tp, logg_tp, color='r', marker = 'o')
     # ax[1].scatter(teff_fp, logg_fp, color='g', marker = '^')
@@ -139,25 +139,25 @@ def plot_eval(path, spectra):
     # ax[1].set_title('$T_{eff}$ to $log_{g}$ with hypothetical 100% accuracy')
 
 
-    # patch_m = ptc.Rectangle((2400, 0), 1300, 6, facecolor = 'darkorange', alpha=0.2)
-    # patch_k = ptc.Rectangle((3700, 0), 1500, 6, facecolor = 'yellow', alpha=0.2)
-    # patch_g = ptc.Rectangle((5200, 0), 800, 6, facecolor = 'lemonchiffon', alpha=0.2)
-    # patch_f = ptc.Rectangle((6000, 0), 1500, 6, facecolor = 'lightsteelblue', alpha=0.2)
-    # patch_a = ptc.Rectangle((7500, 0), 2500, 6, facecolor = 'deepskyblue', alpha=0.2)
-    # patch_b = ptc.Rectangle((10000, 0), 20000, 6, facecolor = 'blue', alpha=0.2)
-    #
-    # ax.add_patch(patch_b)
-    # ax.add_patch(patch_a)
-    # ax.add_patch(patch_f)
-    # ax.add_patch(patch_g)
-    # ax.add_patch(patch_k)
-    # ax.add_patch(patch_m)
-    # ax.text(2450, 5.5, 'M', size='x-large', weight='bold')
-    # ax.text(3750, 5.5, 'K', size='x-large', weight='bold')
-    # ax.text(5250, 5.5, 'G', size='x-large', weight='bold')
-    # ax.text(6050, 5.5, 'F', size='x-large', weight='bold')
-    # ax.text(7550, 5.5, 'A', size='x-large', weight='bold' )
-    # ax.text(10050, 5.5, 'B', size='x-large', weight='bold')
+    patch_m = ptc.Rectangle((2400, 0), 1300, 6, facecolor = 'darkorange', alpha=0.2)
+    patch_k = ptc.Rectangle((3700, 0), 1500, 6, facecolor = 'yellow', alpha=0.2)
+    patch_g = ptc.Rectangle((5200, 0), 800, 6, facecolor = 'lemonchiffon', alpha=0.2)
+    patch_f = ptc.Rectangle((6000, 0), 1500, 6, facecolor = 'lightsteelblue', alpha=0.2)
+    patch_a = ptc.Rectangle((7500, 0), 2500, 6, facecolor = 'deepskyblue', alpha=0.2)
+    patch_b = ptc.Rectangle((10000, 0), 20000, 6, facecolor = 'blue', alpha=0.2)
+
+    ax.add_patch(patch_b)
+    ax.add_patch(patch_a)
+    ax.add_patch(patch_f)
+    ax.add_patch(patch_g)
+    ax.add_patch(patch_k)
+    ax.add_patch(patch_m)
+    ax.text(2450, 5.5, 'M', size='x-large', weight='bold')
+    ax.text(3750, 5.5, 'K', size='x-large', weight='bold')
+    ax.text(5250, 5.5, 'G', size='x-large', weight='bold')
+    ax.text(6050, 5.5, 'F', size='x-large', weight='bold')
+    ax.text(7550, 5.5, 'A', size='x-large', weight='bold' )
+    ax.text(10050, 5.5, 'B', size='x-large', weight='bold')
 
 
 
@@ -230,7 +230,7 @@ def plot_from_json(path):
     fig, ax = plt.subplots(ncols=1, nrows=1, figsize=(15,7))
 
     losses_filter = savgol_filter(losses, window_length = int(len(losses)/10), polyorder = 3)
-    #, ['max', 'max_idx', 'min', 'min_idx', 'average'])
+    #, ['max', 'max_idx','min', 'min_idx', 'average'])
     plt.plot(np.linspace(0, len(losses), num = len(losses)), losses)
     plt.plot(np.linspace(0, len(losses), num = len(losses)), losses_filter, color = 'r')
     plt.plot(1,1,color='w')
