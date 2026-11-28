@@ -36,6 +36,12 @@ lines_air_obs_raw = pd.read_csv(nist_lines, usecols=['obs_wl_air(A)'], index_col
 lines_air_obs=np.reshape(lines_air_obs_raw, len(lines_air_obs_raw)).tolist()
 elements = pd.read_csv(nist_lines, usecols=['element'], index_col=False).values.tolist()
 ions = pd.read_csv(nist_lines, usecols=['sp_num'], index_col=False).values.tolist()
+full_info=pd.read_csv(nist_lines, index_col=False).values.tolist()
+ei = pd.read_csv(nist_lines, usecols=['Ei(cm-1)'], index_col=False).values.tolist()
+ek = pd.read_csv(nist_lines, usecols=['Ek(cm-1)'], index_col=False).values.tolist()
+unc = pd.read_csv(nist_lines, usecols=['unc_obs_wl'], index_col=False).values.tolist()
+
+
 
 device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else "cpu"
 print(f"Using {device} device")
@@ -184,10 +190,15 @@ for iter, batch in enumerate(eval_loader):
             if np.isclose(line, wave):
                 ax[3].axvline(x=line, color='w')
                 ax[3].axvline(x=line, color='r', ls="--", alpha = 150*c[peaks_positive[positive_lines.index(line)]])
-                element = elements[lines_air_obs.index(wave)]+ions[lines_air_obs.index(wave)]
+                element = elements[lines_air_obs.index(wave)]
+                ion = ions[lines_air_obs.index(wave)]
                 importance = c[peaks_positive[positive_lines.index(line)]]
+                effect = '+'
+                ei_var = ei[lines_air_obs.index(wave)]
+                ek_var = ek[lines_air_obs.index(wave)]
+                unc_var = unc[lines_air_obs.index(wave)]
                 print(element, importance, wave)
-                pos_els.append([element, importance, wave])
+                pos_els.append([element, ion, wave, importance, effect, ei_var, ek_var, unc_var])
                 
                 j+=1
 
@@ -201,22 +212,27 @@ for iter, batch in enumerate(eval_loader):
             if np.isclose(line, wave):
                 ax[3].axvline(x=line, color='w')
                 ax[3].axvline(x=line, color='b', ls="--", alpha = -150*c[peaks_negative[negative_lines.index(line)]])
-                element = elements[lines_air_obs.index(wave)]+ions[lines_air_obs.index(wave)]
+                element = elements[lines_air_obs.index(wave)]
+                ion = ions[lines_air_obs.index(wave)]
                 importance = -c[peaks_negative[negative_lines.index(line)]]
+                effect = '-'
+                ei_var = ei[lines_air_obs.index(wave)]
+                ek_var = ek[lines_air_obs.index(wave)]
+                unc_var = unc[lines_air_obs.index(wave)]
                 print(element, importance, wave)
-                neg_els.append([element, importance, wave])
+                neg_els.append([element, ion, wave, importance, effect, ei_var, ek_var, unc_var])
                 k+=1
 
 
-    colnames = [['lambda'],['importance'],['pos/neg']]
+    colnames = [['element'], ['ion'], ['lambda'],['importance'],['pos/neg'], ['Ei'], ['Ek'], ['Unc']]
 
-    with open(os.path.join(test_env_dir, 'wavelenghts.csv'), mode='w', newline='') as file:
+    with open(os.path.join(test_env_dir, 'wavelenghts_full.csv'), mode='w', newline='') as file:
         writer=csv.writer(file)
         writer.writerows(colnames)
      
-    with open(os.path.join(test_env_dir, 'wavelenghts.csv'), mode='a', newline ='') as file:
+    with open(os.path.join(test_env_dir, 'wavelenghts_full.csv'), mode='a', newline ='') as file:
         writer=csv.writer(file)
-        writer.writerows(rows)
+        writer.writerows(pos_els+neg_els)
 
 
     print(f'Found {j+k} elements out of {len(positive_lines)+len(negative_lines)} lines.')
@@ -227,6 +243,7 @@ for iter, batch in enumerate(eval_loader):
 
  
     ax[3].set_yticks([])
+    ax[3].set_xlabel('Gefundene Linien (auto)')
 
     # plt.savefig(f"{log_path}/fig.pdf")
     plt.show()
