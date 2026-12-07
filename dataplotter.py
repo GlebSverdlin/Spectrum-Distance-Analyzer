@@ -48,8 +48,8 @@ def get_teff_logg(names, path_1, path_2):
         for file in os.scandir(os.path.join(path_1, dir)):
             if file.name in fits_list:
                 data = fits.open(os.path.join(path_1, dir, file.name)) 
-                teffs.append(str(data[4].data['FPARAM']).split()[1])
-                loggs.append(str(data[4].data['FPARAM']).split()[2])
+                teffs.append(float(str(data[4].data['FPARAM']).split()[1]))
+                loggs.append(float(str(data[4].data['FPARAM']).split()[2]))
               
     for dir in os.scandir(path_2):
         for file in os.scandir(os.path.join(path_2, dir)):
@@ -73,52 +73,60 @@ def plot_eval(path, spectra):
     false_positives = [[],[],[]]
     false_negatives = [[],[],[]]
 
-    for i in answers:
-        if lables[answers.index(i)] == 1:
-            if errors[answers.index(i)] <= 0.25:
-                true_positives[0].append(i)
-                true_positives[1].append(spectra.getname(answers.index(i)))
-                true_positives[2].append(answers.index(i))
-
-            else:
-                false_positives[0].append(i)
-                false_positives[1].append(spectra.getname(answers.index(i)))
-                false_positives[2].append(answers.index(i))
-
-        else:
-            if errors[answers.index(i)] <= 0.25:
-                true_negatives[0].append(i)
-                true_negatives[1].append(spectra.getname(answers.index(i)))
-                true_negatives[2].append(answers.index(i))
-
-            else:
-                false_negatives[0].append(i)
-                false_negatives[1].append(spectra.getname(answers.index(i)))
-                false_negatives[2].append(answers.index(i))
-
-
-    teff_tp_1, logg_tp_1 = get_teff_logg(true_positives[1], k2_pos, kep_pos)
-    teff_tn_1, logg_tn_1 = get_teff_logg(true_negatives[1], k2_neg, kep_neg)
-    teff_fn_1, logg_fn_1 = get_teff_logg(false_negatives[1], k2_pos, kep_pos)
-    teff_fp_1, logg_fp_1 = get_teff_logg(false_positives[1], k2_neg, kep_neg)
-    teff_tp_2, logg_tp_2 = get_teff_logg(true_positives[1], k2_neg, kep_neg)
-    teff_tn_2, logg_tn_2 = get_teff_logg(true_negatives[1], k2_pos, kep_pos)
-    teff_fn_2, logg_fn_2 = get_teff_logg(false_negatives[1], k2_neg, kep_neg)
-    teff_fp_2, logg_fp_2 = get_teff_logg(false_positives[1], k2_pos, kep_pos)
+    # for i in answers:
+    #     if lables[answers.index(i)] == 1:
+    #         if errors[answers.index(i)] <= 0.25:
+    #             true_positives[0].append(i)
+    #             true_positives[1].append(spectra.getname(answers.index(i)))
+    #             true_positives[2].append(answers.index(i))
+    #
+    #         else:
+    #             false_positives[0].append(i)
+    #             false_positives[1].append(spectra.getname(answers.index(i)))
+    #             false_positives[2].append(answers.index(i))
+    #
+    #     else:
+    #         if errors[answers.index(i)] <= 0.25:
+    #             true_negatives[0].append(i)
+    #             true_negatives[1].append(spectra.getname(answers.index(i)))
+    #             true_negatives[2].append(answers.index(i))
+    #
+    #         else:
+    #             false_negatives[0].append(i)
+    #             false_negatives[1].append(spectra.getname(answers.index(i)))
+    #             false_negatives[2].append(answers.index(i))
+    #
+    #
+    # teff_tp_1, logg_tp_1 = get_teff_logg(true_positives[1], k2_pos, kep_pos)
+    # teff_tn_1, logg_tn_1 = get_teff_logg(true_negatives[1], k2_neg, kep_neg)
+    # teff_fn_1, logg_fn_1 = get_teff_logg(false_negatives[1], k2_pos, kep_pos)
+    # teff_fp_1, logg_fp_1 = get_teff_logg(false_positives[1], k2_neg, kep_neg)
+    # teff_tp_2, logg_tp_2 = get_teff_logg(true_positives[1], k2_neg, kep_neg)
+    # teff_tn_2, logg_tn_2 = get_teff_logg(true_negatives[1], k2_pos, kep_pos)
+    # teff_fn_2, logg_fn_2 = get_teff_logg(false_negatives[1], k2_neg, kep_neg)
+    # teff_fp_2, logg_fp_2 = get_teff_logg(false_positives[1], k2_pos, kep_pos)
+    #
+    spectral_names = []
+    for i in range(train_data.__len__()): 
+        spectral_names.append(train_data.getname(i))
+    teff_train_neg, logg_train_neg = get_teff_logg(spectral_names, kep_neg, k2_neg)
+    teff_train_pos, logg_train_pos = get_teff_logg(spectral_names, kep_pos, k2_pos)
     
-    teff_tp = teff_tp_1+teff_tp_2
-    teff_tn = teff_tn_1+teff_tn_2
-    teff_fp = teff_fp_1+teff_fp_2
-    teff_fn = teff_fn_1+teff_fn_2
 
 
+    # teff_tp = teff_tp_1+teff_tp_2
+    # teff_tn = teff_tn_1+teff_tn_2
+    # teff_fp = teff_fp_1+teff_fp_2
+    # teff_fn = teff_fn_1+teff_fn_2
+    #
+    #
+    #
+    # logg_tp = logg_tp_1+logg_tp_2
+    # logg_tn = logg_tn_1+logg_tn_2
+    # logg_fp = logg_fp_1+logg_fp_2
+    # logg_fn = logg_fn_1+logg_fn_2
 
-    logg_tp = logg_tp_1+logg_tp_2
-    logg_tn = logg_tn_1+logg_tn_2
-    logg_fp = logg_fp_1+logg_fp_2
-    logg_fn = logg_fn_1+logg_fn_2
-
-    print(len(teff_fn))
+    # print(len(teff_fn))
 
     plt.style.use('bmh')
 
@@ -126,11 +134,14 @@ def plot_eval(path, spectra):
 
     delta = '\\Delta_{err}'
     
-    ax.scatter(teff_tp, logg_tp, color='r', marker = 'x', label = 'Echt-positive Exemplare')
-    ax.scatter(teff_fp, logg_fp, color='g', marker = 'o', label = 'Falsh-positive Exemplare')
-    ax.scatter(teff_tn, logg_tn, color='b', marker = 'x', label = 'Echt-negative Exemplare')
-    ax.scatter(teff_fn, logg_fn, color='k', marker = 'o', label = 'Falsh-negative Exemplare')
-    ax.set_title('$T_{eff}$ - $log_{g}$ Relation zwischen 4 Sterngruppen')
+    # ax.scatter(teff_tp, logg_tp, color='r', marker = 'x', label = 'Echt-positive Exemplare')
+    # ax.scatter(teff_fp, logg_fp, color='r', marker = 'o', label = 'Falsh-positive Exemplare') #g
+    # ax.scatter(teff_tn, logg_tn, color='b', marker = 'x', label = 'Echt-negative Exemplare') 
+    # ax.scatter(teff_fn, logg_fn, color='b', marker = 'o', label = 'Falsh-negative Exemplare')#k
+    ax.scatter(teff_train_neg, logg_train_neg, color='b', marker = 'x', label = 'Sterne ohne EP')
+    ax.scatter(teff_train_pos, logg_train_pos, color='r', marker = 'x', label = 'Sterne mit EP') #g
+
+    ax.set_title('$T_{eff}$ - $log_{g}$ Relation zwischen 2 Sterngruppen, TrainData')
 
     # ax[1].scatter(teff_tp, logg_tp, color='r', marker = 'o')
     # ax[1].scatter(teff_fp, logg_fp, color='g', marker = '^')
@@ -139,25 +150,24 @@ def plot_eval(path, spectra):
     # ax[1].set_title('$T_{eff}$ to $log_{g}$ with hypothetical 100% accuracy')
 
 
-    patch_m = ptc.Rectangle((2400, 0), 1300, 6, facecolor = 'darkorange', alpha=0.2)
     patch_k = ptc.Rectangle((3700, 0), 1500, 6, facecolor = 'yellow', alpha=0.2)
     patch_g = ptc.Rectangle((5200, 0), 800, 6, facecolor = 'lemonchiffon', alpha=0.2)
     patch_f = ptc.Rectangle((6000, 0), 1500, 6, facecolor = 'lightsteelblue', alpha=0.2)
     patch_a = ptc.Rectangle((7500, 0), 2500, 6, facecolor = 'deepskyblue', alpha=0.2)
     patch_b = ptc.Rectangle((10000, 0), 20000, 6, facecolor = 'blue', alpha=0.2)
 
-    ax.add_patch(patch_b)
-    ax.add_patch(patch_a)
-    ax.add_patch(patch_f)
-    ax.add_patch(patch_g)
-    ax.add_patch(patch_k)
-    ax.add_patch(patch_m)
-    ax.text(2450, 5.5, 'M', size='x-large', weight='bold')
-    ax.text(3750, 5.5, 'K', size='x-large', weight='bold')
-    ax.text(5250, 5.5, 'G', size='x-large', weight='bold')
-    ax.text(6050, 5.5, 'F', size='x-large', weight='bold')
-    ax.text(7550, 5.5, 'A', size='x-large', weight='bold' )
-    ax.text(10050, 5.5, 'B', size='x-large', weight='bold')
+    # ax.add_patch(patch_b)
+    # ax.add_patch(patch_a)
+    # ax.add_patch(patch_f)
+    # ax.add_patch(patch_g)
+    # ax.add_patch(patch_k)
+    # ax.add_patch(patch_m)
+    # ax.text(2450, 5.5, 'M', size='x-large', weight='bold')
+    # ax.text(3750, 5.5, 'K', size='x-large', weight='bold')
+    # ax.text(5250, 5.5, 'G', size='x-large', weight='bold')
+    # ax.text(6050, 5.5, 'F', size='x-large', weight='bold')
+    # ax.text(7550, 5.5, 'A', size='x-large', weight='bold' )
+    # ax.text(10050, 5.5, 'B', size='x-large', weight='bold')
 
 
 
@@ -253,4 +263,5 @@ try:
 except: print("ERR")
 
 eval_data = SpectralDataset('aspcap', 'eval')
-plot_eval(json_path, eval_data)
+train_data = SpectralDataset('aspcap', 'train')
+plot_eval(json_path, train_data)
