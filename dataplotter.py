@@ -73,73 +73,83 @@ def plot_eval(path, spectra):
     false_positives = [[],[],[]]
     false_negatives = [[],[],[]]
 
-    # for i in answers:
-    #     if lables[answers.index(i)] == 1:
-    #         if errors[answers.index(i)] <= 0.25:
-    #             true_positives[0].append(i)
-    #             true_positives[1].append(spectra.getname(answers.index(i)))
-    #             true_positives[2].append(answers.index(i))
+    for i in answers:
+        if lables[answers.index(i)] == 1:
+            if errors[answers.index(i)] <= 0.25:
+                true_positives[0].append(i)
+                true_positives[1].append(spectra.getname(answers.index(i)))
+                true_positives[2].append(answers.index(i))
+
+            else:
+                false_positives[0].append(i)
+                false_positives[1].append(spectra.getname(answers.index(i)))
+                false_positives[2].append(answers.index(i))
+
+        else:
+            if errors[answers.index(i)] <= 0.25:
+                true_negatives[0].append(i)
+                true_negatives[1].append(spectra.getname(answers.index(i)))
+                true_negatives[2].append(answers.index(i))
+
+            else:
+                false_negatives[0].append(i)
+                false_negatives[1].append(spectra.getname(answers.index(i)))
+                false_negatives[2].append(answers.index(i))
     #
-    #         else:
-    #             false_positives[0].append(i)
-    #             false_positives[1].append(spectra.getname(answers.index(i)))
-    #             false_positives[2].append(answers.index(i))
     #
-    #     else:
-    #         if errors[answers.index(i)] <= 0.25:
-    #             true_negatives[0].append(i)
-    #             true_negatives[1].append(spectra.getname(answers.index(i)))
-    #             true_negatives[2].append(answers.index(i))
-    #
-    #         else:
-    #             false_negatives[0].append(i)
-    #             false_negatives[1].append(spectra.getname(answers.index(i)))
-    #             false_negatives[2].append(answers.index(i))
-    #
-    #
-    # teff_tp_1, logg_tp_1 = get_teff_logg(true_positives[1], k2_pos, kep_pos)
-    # teff_tn_1, logg_tn_1 = get_teff_logg(true_negatives[1], k2_neg, kep_neg)
-    # teff_fn_1, logg_fn_1 = get_teff_logg(false_negatives[1], k2_pos, kep_pos)
-    # teff_fp_1, logg_fp_1 = get_teff_logg(false_positives[1], k2_neg, kep_neg)
-    # teff_tp_2, logg_tp_2 = get_teff_logg(true_positives[1], k2_neg, kep_neg)
-    # teff_tn_2, logg_tn_2 = get_teff_logg(true_negatives[1], k2_pos, kep_pos)
-    # teff_fn_2, logg_fn_2 = get_teff_logg(false_negatives[1], k2_neg, kep_neg)
-    # teff_fp_2, logg_fp_2 = get_teff_logg(false_positives[1], k2_pos, kep_pos)
-    #
-    spectral_names = []
-    for i in range(train_data.__len__()): 
-        spectral_names.append(train_data.getname(i))
-    teff_train_neg, logg_train_neg = get_teff_logg(spectral_names, kep_neg, k2_neg)
-    teff_train_pos, logg_train_pos = get_teff_logg(spectral_names, kep_pos, k2_pos)
+    teff_tp_1, logg_tp_1 = get_teff_logg(true_positives[1], k2_pos, kep_pos)
+    teff_tn_1, logg_tn_1 = get_teff_logg(true_negatives[1], k2_neg, kep_neg)
+    teff_fn_1, logg_fn_1 = get_teff_logg(false_negatives[1], k2_pos, kep_pos)
+    teff_fp_1, logg_fp_1 = get_teff_logg(false_positives[1], k2_neg, kep_neg)
+    teff_tp_2, logg_tp_2 = get_teff_logg(true_positives[1], k2_neg, kep_neg)
+    teff_tn_2, logg_tn_2 = get_teff_logg(true_negatives[1], k2_pos, kep_pos)
+    teff_fn_2, logg_fn_2 = get_teff_logg(false_negatives[1], k2_neg, kep_neg)
+    teff_fp_2, logg_fp_2 = get_teff_logg(false_positives[1], k2_pos, kep_pos)
+
+    # spectral_names = []
+    # for i in range(train_data.__len__()): 
+    #     spectral_names.append(train_data.getname(i))
+    # teff_train_neg, logg_train_neg = get_teff_logg(spectral_names, kep_neg, k2_neg)
+    # teff_train_pos, logg_train_pos = get_teff_logg(spectral_names, kep_pos, k2_pos)
     
 
 
-    # teff_tp = teff_tp_1+teff_tp_2
-    # teff_tn = teff_tn_1+teff_tn_2
-    # teff_fp = teff_fp_1+teff_fp_2
-    # teff_fn = teff_fn_1+teff_fn_2
-    #
-    #
-    #
-    # logg_tp = logg_tp_1+logg_tp_2
-    # logg_tn = logg_tn_1+logg_tn_2
-    # logg_fp = logg_fp_1+logg_fp_2
-    # logg_fn = logg_fn_1+logg_fn_2
+    teff_tp = teff_tp_1+teff_tp_2
+    teff_tn = teff_tn_1+teff_tn_2
+    teff_fp = teff_fp_1+teff_fp_2
+    teff_fn = teff_fn_1+teff_fn_2
+
+
+
+    logg_tp = logg_tp_1+logg_tp_2
+    logg_tn = logg_tn_1+logg_tn_2
+    logg_fp = logg_fp_1+logg_fp_2
+    logg_fn = logg_fn_1+logg_fn_2
 
     # print(len(teff_fn))
 
     plt.style.use('bmh')
 
     fig, ax = plt.subplots(1,1)
-
+    pos_count = 0
+    neg_count = 0
     delta = '\\Delta_{err}'
-    
-    # ax.scatter(teff_tp, logg_tp, color='r', marker = 'x', label = 'Echt-positive Exemplare')
-    # ax.scatter(teff_fp, logg_fp, color='r', marker = 'o', label = 'Falsh-positive Exemplare') #g
-    # ax.scatter(teff_tn, logg_tn, color='b', marker = 'x', label = 'Echt-negative Exemplare') 
-    # ax.scatter(teff_fn, logg_fn, color='b', marker = 'o', label = 'Falsh-negative Exemplare')#k
-    ax.scatter(teff_train_neg, logg_train_neg, color='b', marker = 'x', label = 'Sterne ohne EP')
-    ax.scatter(teff_train_pos, logg_train_pos, color='r', marker = 'x', label = 'Sterne mit EP') #g
+    # for i in range(len(logg_train_pos)):
+    #     if logg_train_pos[i]<=4.5 and logg_train_pos[i]>=3.5:
+    #         if teff_train_pos[i]>=5000 and teff_train_pos[i]<=7000:
+    #             pos_count+=1
+    # for i in range(len(logg_train_neg)):
+    #     if logg_train_neg[i]<=4.5 and logg_train_neg[i]>=3.5:
+    #         if teff_train_neg[i]>=5000 and teff_train_neg[i]<=7000:
+    #             neg_count+=1
+
+    ax.scatter(teff_tp, logg_tp, color='r', marker = 'x', label = 'Echt-positive Exemplare')
+    ax.scatter(teff_fp, logg_fp, color='b', marker = 'o', label = 'Falsh-positive Exemplare') #g
+    ax.scatter(teff_tn, logg_tn, color='b', marker = 'x', label = 'Echt-negative Exemplare') 
+    ax.scatter(teff_fn, logg_fn, color='r', marker = 'o', label = 'Falsh-negative Exemplare')#k
+    # ax.scatter(teff_train_pos, logg_train_pos, color='r', marker = 'x', label = f'Sterne mit EP {pos_count}', s=2) #g
+    # ax.scatter(teff_train_neg, logg_train_neg, color='b', marker = 'x', label = f'Sterne ohne EP {neg_count}', s=2)
+
 
     ax.set_title('$T_{eff}$ - $log_{g}$ Relation zwischen 2 Sterngruppen, TrainData')
 
@@ -264,4 +274,5 @@ except: print("ERR")
 
 eval_data = SpectralDataset('aspcap', 'eval')
 train_data = SpectralDataset('aspcap', 'train')
-plot_eval(json_path, train_data)
+plot_eval(json_path, eval_data)
+# plot_eval(json_path, train_data)
